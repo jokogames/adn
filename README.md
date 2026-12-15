@@ -30,14 +30,19 @@ change le labo à tout moment (la population de départ vaut pour le prochain la
 
 ## Lancer
 
-```sh
-cargo run --release -p adn                 # le labo, dans une fenêtre
-cargo run --release -p adn-headless -- --labs 4 --seconds 3600 --every 300
+```powershell
+./run.ps1          # le labo, dans une fenêtre
+./run.ps1 -Web     # le labo dans le navigateur
+./run.ps1 -Headless --labs 4 --seconds 3600 --every 300
+./run.ps1 -Test    # les tests
 ```
+
+Sous Linux et macOS : `./run.sh`, `./run.sh --web`... C'est la version release, sauf avec `-Debug` ;
+`-Help` liste les options.
 
 `adn-headless` fait tourner plusieurs labos à la fois, sans fenêtre et aussi vite que la machine
 le permet (Tokio), et affiche leur évolution : pratique pour essayer des réglages sur des heures
-de temps du labo. `--help` liste tous les réglages.
+de temps du labo. `./run.ps1 -Headless -GameHelp` liste tous les réglages.
 
 ## Organisation
 
