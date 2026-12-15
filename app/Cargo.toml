@@ -58,6 +58,9 @@ sys-locale = "0.3"
 # The installed lab's updates (src/update.rs), pinned to the CI's vpk.
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "android")))'.dependencies]
 velopack = "=1.3.39-g8d2844f"
+# The window's icon (src/window_icon.rs): Bevy has no setting for it, so it is given to winit, in the
+# version Bevy uses, adding none of its features.
+winit = { version = "0.30.13", default-features = false }
 
 [target.'cfg(all(not(target_arch = "wasm32"), target_os = "linux"))'.dependencies]
 bevy = { version = "0.19.1", default-features = false, features = ["x11", "wayland"] }
@@ -73,3 +76,7 @@ wasm-bindgen = "=0.2.130"
 js-sys = "0.3"
 # The site's language choice (its `locale` cookie) and the browser's language (src/lang.rs).
 web-sys = { version = "0.3", features = ["Window", "Navigator", "Document", "HtmlDocument"] }
+
+# The program's icon on Windows (build.rs).
+[build-dependencies]
+winresource = "0.1"

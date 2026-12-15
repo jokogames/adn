@@ -5,7 +5,7 @@ une forme de vie : on change les réglages du labo et la vitesse du temps, et on
 
 En ligne : `https://jokogames.com/adn/`, le labo dans le navigateur sur `/adn/play/`.
 Téléchargements (Windows, Linux, macOS, Android) sur la
-[dernière release](https://github.com/jokogames/project-adn/releases/latest).
+[dernière release](https://github.com/jokogames/adn/releases/latest).
 
 ## Ce qu'il y a dedans
 

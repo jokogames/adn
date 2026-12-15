@@ -12,6 +12,8 @@ mod lab;
 pub mod lang;
 mod ui;
 mod view;
+#[cfg(not(any(target_arch = "wasm32", target_os = "android")))]
+mod window_icon;
 
 use bevy::camera::{Hdr, ScalingMode};
 use bevy::core_pipeline::tonemapping::Tonemapping;
@@ -23,8 +25,10 @@ use bevy::window::WindowResolution;
 const OUTSIDE: Color = Color::srgb(0.008, 0.016, 0.024);
 
 pub fn run() {
-    App::new()
-        .insert_resource(ClearColor(OUTSIDE))
+    let mut app = App::new();
+    #[cfg(not(any(target_arch = "wasm32", target_os = "android")))]
+    app.add_plugins(window_icon::WindowIconPlugin);
+    app.insert_resource(ClearColor(OUTSIDE))
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "ADN".into(),
